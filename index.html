@@ -82,6 +82,21 @@
   }
   .badge.pedas { background: #fbe0d6; color: #a53c1c; }
 
+  /* Menu yang sudah habis */
+  .item.habis { opacity: .75; }
+  .item.habis img, .product-card.habis .photo img {
+    filter: grayscale(1); opacity: .55;
+  }
+  .badge.habis { background: #ece7de; color: #9a8f7e; }
+  .add:disabled { background: #cfc5b4; cursor: not-allowed; }
+  .product-card.habis .photo .habis-cover {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(45,36,24,.45); color: #fff;
+    font-weight: 700; font-size: .95rem;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+
   /* Display produk unggulan */
   .display { max-width: 900px; margin: 0 auto; padding: 36px 20px 4px; }
   .display h2 {
@@ -248,16 +263,17 @@
       </div>
     </div>
 
-    <div class="product-card">
+    <div class="product-card habis">
       <div class="photo">
         <img src="img/v60.jpg" alt="V60 Gayo Wine">
         <span class="tag">Kopi</span>
+        <span class="habis-cover">Habis</span>
       </div>
       <div class="body">
         <div class="pname">V60 Gayo Wine</div>
         <div class="pprice">Rp 28.000</div>
         <p class="pdesc">Manual brew, notes blackcurrant &amp; anggur fermentasi.</p>
-        <button class="add" data-id="k4">+ Tambah</button>
+        <button class="add" data-id="k4" disabled>Habis</button>
       </div>
     </div>
 
@@ -357,11 +373,11 @@
       { id: 'k1', name: 'Kopi Susu Gula Aren', price: 22000, desc: 'Espresso, susu segar, dan gula aren asli Banten.', badge: 'Best seller', img: 'img/kopi-susu.jpg' },
       { id: 'k2', name: 'Americano', price: 18000, desc: 'Double shot espresso dengan air panas. Ringan dan bersih.', img: 'img/americano.jpg' },
       { id: 'k3', name: 'Cappuccino', price: 24000, desc: 'Espresso, susu bertekstur, dan foam tebal lembut.', img: 'img/cappuccino.jpg' },
-      { id: 'k4', name: 'V60 Gayo Wine', price: 28000, desc: 'Manual brew, notes blackcurrant & anggur fermentasi.', badge: 'Signature', img: 'img/v60.jpg' },
+      { id: 'k4', name: 'V60 Gayo Wine', price: 28000, desc: 'Manual brew, notes blackcurrant & anggur fermentasi.', badge: 'Signature', soldOut: true, img: 'img/v60.jpg' },
     ]},
     { cat: 'Non-Kopi', title: 'Untuk yang mau lewat kafein, tetap nikmat', items: [
       { id: 'n1', name: 'Matcha Latte', price: 26000, desc: 'Matcha premium Uji dengan susu segar, dingin atau panas.', img: 'img/matcha.jpg' },
-      { id: 'n2', name: 'Es Teh Lemon', price: 15000, desc: 'Teh hitam seduhan dingin, perasan lemon, gula secukupnya.', img: 'img/es-teh-lemon.jpg' },
+      { id: 'n2', name: 'Es Teh Lemon', price: 15000, desc: 'Teh hitam seduhan dingin, perasan lemon, gula secukupnya.', soldOut: true, img: 'img/es-teh-lemon.jpg' },
       { id: 'n3', name: 'Dark Chocolate', price: 24000, desc: 'Cokelat 70% yang pekat, dipadukan susu hangat.', img: 'img/dark-chocolate.jpg' },
     ]},
     { cat: 'Makanan', title: 'Porsi kenyang untuk teman ngobrol lama', items: [
@@ -384,13 +400,14 @@
       <h2>${sec.cat}</h2>
       <p class="sub">${sec.title}</p>
       ${sec.items.map(it => `
-        <div class="item">
+        <div class="item ${it.soldOut ? 'habis' : ''}">
           <img src="${it.img}" alt="${it.name}">
           <div class="info">
             <div class="name"><span>${it.name}</span><span class="price">${rupiah(it.price)}</span></div>
             <p class="desc">${it.desc}</p>
-            ${it.badge ? `<span class="badge ${it.badgeClass || ''}">${it.badge}</span>` : ''}
-            <br><button class="add" data-id="${it.id}">+ Tambah</button>
+            ${it.soldOut ? '<span class="badge habis">Habis</span>'
+              : it.badge ? `<span class="badge ${it.badgeClass || ''}">${it.badge}</span>` : ''}
+            <br><button class="add" data-id="${it.id}" ${it.soldOut ? 'disabled' : ''}>${it.soldOut ? 'Habis' : '+ Tambah'}</button>
           </div>
         </div>`).join('')}
     </section>`).join('');
@@ -421,7 +438,8 @@
   const toast = document.getElementById('toast');
 
   let toastTimer;
-  const showToast = () => {
+  const showToast = (msg = 'Ditambahkan ke keranjang') => {
+    toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
@@ -474,7 +492,11 @@
   // Klik di dalam panel keranjang (+ / − / kosongkan)
   cartItems.addEventListener('click', e => {
     const plus = e.target.dataset.plus, minus = e.target.dataset.minus;
-    if (plus) { cart[plus]++; }
+    if (plus && byId[plus].soldOut) {
+      showToast('Maaf, ' + byId[plus].name + ' sudah habis');
+    } else {
+      if (plus) { cart[plus]++; }
+    }
     if (minus) { cart[minus] = Math.max(0, cart[minus] - 1); if (!cart[minus]) delete cart[minus]; }
     if (plus || minus) renderCart();
   });
