@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopi Senja — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --card: #fffdf8;
+    --ink: #2d2418;
+    --muted: #8a7a63;
+    --accent: #a4662a;
+    --accent-dark: #7c4b1c;
+    --line: #e6dcc9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(rgba(30,20,10,.72), rgba(30,20,10,.72)),
+      url('img/hero.jpg') center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 72px 24px 56px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    letter-spacing: .02em;
+  }
+  header .tag { margin-top: 8px; color: #e8d9c0; font-size: 1rem; }
+  header .jam { margin-top: 16px; font-size: .85rem; color: #cbb894; letter-spacing: .12em; text-transform: uppercase; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246,241,232,.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 8px; overflow-x: auto;
+    padding: 10px 16px; justify-content: center;
+  }
+  nav a {
+    text-decoration: none; color: var(--muted);
+    font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+  }
+  nav a.active, nav a:hover { background: var(--accent); color: #fff; }
+
+  main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+  section { margin-bottom: 48px; scroll-margin-top: 70px; }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--accent-dark);
+    text-align: center; margin-bottom: 6px;
+  }
+  section .sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 24px; }
+
+  .item {
+    display: flex; gap: 16px; align-items: center;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  }
+  .item img {
+    width: 72px; height: 72px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+  }
+  .info { flex: 1; min-width: 0; }
+  .name { font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+  .name .price { color: var(--accent); white-space: nowrap; font-weight: 700; }
+  .desc { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+  .badge {
+    display: inline-block; font-size: .68rem; font-weight: 600;
+    background: #f3e6d3; color: var(--accent-dark);
+    border-radius: 4px; padding: 2px 7px; margin-top: 8px; margin-right: 6px;
+    letter-spacing: .05em; text-transform: uppercase;
+  }
+  .badge.pedas { background: #fbe0d6; color: #a53c1c; }
+
+  /* Display produk unggulan */
+  .display { max-width: 900px; margin: 0 auto; padding: 36px 20px 4px; }
+  .display h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--accent-dark); text-align: center;
+  }
+  .display .sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 22px; }
+  .display-strip {
+    display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 16px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .product-card {
+    flex: 0 0 220px; scroll-snap-align: start;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(45,36,24,.12); }
+  .product-card .photo { position: relative; }
+  .product-card .photo img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .product-card .photo .tag {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(45,36,24,.82); color: #fff;
+    font-size: .68rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+  }
+  .product-card .body { padding: 12px 14px 16px; }
+  .product-card .body .pname { font-weight: 600; font-size: .95rem; }
+  .product-card .body .pprice { color: var(--accent); font-weight: 700; font-size: .95rem; margin-top: 2px; }
+  .product-card .body .pdesc { color: var(--muted); font-size: .8rem; margin-top: 4px; min-height: 34px; }
+  .product-card .add { margin-top: 10px; width: 100%; }
+  .display .cat-chips {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px;
+  }
+  .display .chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card); border: 1px solid var(--line);
+    padding: 8px 16px; border-radius: 999px;
+    font-size: .85rem; font-weight: 500; color: var(--ink);
+    cursor: pointer; text-decoration: none;
+  }
+  .display .chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .display .chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+  footer {
+    text-align: center; padding: 32px 20px 48px;
+    color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line);
+  }
+
+  /* Tombol tambah ke keranjang */
+  .add {
+    margin-top: 10px; border: none; cursor: pointer;
+    background: var(--accent); color: #fff;
+    font-family: inherit; font-size: .8rem; font-weight: 600;
+    padding: 7px 18px; border-radius: 999px;
+  }
+  .add:hover { background: var(--accent-dark); }
+
+  /* Tombol keranjang mengambang */
+  .cart-btn {
+    position: fixed; right: 20px; bottom: 20px; z-index: 20;
+    border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff; font-family: inherit;
+    font-size: .95rem; font-weight: 600;
+    padding: 14px 22px; border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(124,75,28,.35);
+  }
+  .cart-btn .count {
+    background: #fff; color: var(--accent-dark);
+    border-radius: 999px; min-width: 22px; height: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700; padding: 0 6px;
+  }
+  .cart-btn.hidden { display: none; }
+
+  /* Panel keranjang */
+  .cart-panel {
+    position: fixed; inset: 0; z-index: 30; display: none;
+  }
+  .cart-panel.open { display: block; }
+  .cart-panel .overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  .cart-box {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--card); border-radius: 18px 18px 0 0;
+    max-height: 82vh; overflow-y: auto; padding: 20px 20px 28px;
+  }
+  @media (min-width: 600px) {
+    .cart-box { top: 50%; transform: translateY(-50%); left: 50%; right: auto;
+      bottom: auto; width: 420px; border-radius: 18px; }
+  }
+  .cart-box h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 14px; }
+  .cart-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart-row .cname { flex: 1; font-weight: 500; font-size: .92rem; }
+  .cart-row .cprice { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+  .qty { display: flex; align-items: center; gap: 8px; }
+  .qty button {
+    width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line);
+    background: #fff; cursor: pointer; font-weight: 700; color: var(--accent-dark);
+    font-family: inherit; font-size: .9rem; line-height: 1;
+  }
+  .qty span { min-width: 18px; text-align: center; font-weight: 600; font-size: .9rem; }
+  .cart-total {
+    display: flex; justify-content: space-between; margin-top: 16px;
+    font-weight: 700; font-size: 1.05rem;
+  }
+  .checkout {
+    display: block; width: 100%; margin-top: 14px; border: none; cursor: pointer;
+    background: var(--accent); color: #fff; font-family: inherit;
+    font-size: 1rem; font-weight: 600; padding: 14px; border-radius: 12px;
+    text-decoration: none; text-align: center;
+  }
+  .checkout:hover { background: var(--accent-dark); }
+  .clear {
+    display: block; margin: 12px auto 0; border: none; background: none;
+    color: var(--muted); font-family: inherit; font-size: .82rem; cursor: pointer;
+    text-decoration: underline;
+  }
+  .cart-empty { text-align: center; color: var(--muted); padding: 24px 0; }
+
+  /* Notifikasi kecil saat item masuk keranjang */
+  .toast {
+    position: fixed; bottom: 88px; right: 20px; z-index: 25;
+    background: var(--ink); color: #fff; font-size: .85rem;
+    padding: 10px 16px; border-radius: 10px;
+    opacity: 0; transform: translateY(8px); transition: .25s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kopi Senja</h1>
+  <p class="tag">Kopi, camilan &amp; cerita hangat setiap hari</p>
+  <p class="jam">Buka 08.00 – 22.00 &nbsp;•&nbsp; Jl. Melati No. 12</p>
+</header>
+
+<nav>
+  <a href="#kopi" class="active">Kopi</a>
+  <a href="#non-kopi">Non-Kopi</a>
+  <a href="#makanan">Makanan</a>
+  <a href="#dessert">Dessert</a>
+</nav>
+
+<!-- Display produk unggulan -->
+<div class="display" id="unggulan">
+  <h2>Menu Unggulan</h2>
+  <p class="sub">Paling sering dipesan — dari kopi sampai cemilan</p>
+
+  <div class="display-strip">
+    <div class="product-card">
+      <div class="photo">
+        <img src="img/kopi-susu.jpg" alt="Kopi Susu Gula Aren">
+        <span class="tag">Kopi</span>
+      </div>
+      <div class="body">
+        <div class="pname">Kopi Susu Gula Aren</div>
+        <div class="pprice">Rp 22.000</div>
+        <p class="pdesc">Espresso, susu segar, dan gula aren asli Banten.</p>
+        <button class="add" data-id="k1">+ Tambah</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="photo">
+        <img src="img/v60.jpg" alt="V60 Gayo Wine">
+        <span class="tag">Kopi</span>
+      </div>
+      <div class="body">
+        <div class="pname">V60 Gayo Wine</div>
+        <div class="pprice">Rp 28.000</div>
+        <p class="pdesc">Manual brew, notes blackcurrant &amp; anggur fermentasi.</p>
+        <button class="add" data-id="k4">+ Tambah</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="photo">
+        <img src="img/matcha.jpg" alt="Matcha Latte">
+        <span class="tag">Minuman</span>
+      </div>
+      <div class="body">
+        <div class="pname">Matcha Latte</div>
+        <div class="pprice">Rp 26.000</div>
+        <p class="pdesc">Matcha premium Uji dengan susu segar.</p>
+        <button class="add" data-id="n1">+ Tambah</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="photo">
+        <img src="img/truffle-fries.jpg" alt="Truffle Fries">
+        <span class="tag">Cemilan</span>
+      </div>
+      <div class="body">
+        <div class="pname">Truffle Fries</div>
+        <div class="pprice">Rp 28.000</div>
+        <p class="pdesc">Kentang renyah disiram minyak truffle &amp; parmesan.</p>
+        <button class="add" data-id="m3">+ Tambah</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="photo">
+        <img src="img/croissant.jpg" alt="Butter Croissant">
+        <span class="tag">Cemilan</span>
+      </div>
+      <div class="body">
+        <div class="pname">Butter Croissant</div>
+        <div class="pprice">Rp 20.000</div>
+        <p class="pdesc">Panggang setiap pagi, lembut di dalam garing di luar.</p>
+        <button class="add" data-id="d2">+ Tambah</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="photo">
+        <img src="img/brownie.jpg" alt="Molten Brownie">
+        <span class="tag">Dessert</span>
+      </div>
+      <div class="body">
+        <div class="pname">Molten Brownie</div>
+        <div class="pprice">Rp 30.000</div>
+        <p class="pdesc">Brownie hangat lumer dengan es krim vanila.</p>
+        <button class="add" data-id="d1">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-chips">
+    <a class="chip" href="#kopi"><img src="img/americano.jpg" alt="">Kopi</a>
+    <a class="chip" href="#non-kopi"><img src="img/matcha.jpg" alt="">Non-Kopi</a>
+    <a class="chip" href="#makanan"><img src="img/pizza.jpg" alt="">Makanan</a>
+    <a class="chip" href="#dessert"><img src="img/brownie.jpg" alt="">Dessert</a>
+  </div>
+</div>
+
+<!-- Daftar menu lengkap dirender oleh JavaScript dari data MENU di bawah -->
+<main></main>
+
+<footer>
+  <p>Kopi Senja &copy; 2025 — Terima kasih sudah mampir</p>
+</footer>
+
+<!-- Tombol keranjang mengambang -->
+<button class="cart-btn hidden" id="cartBtn">
+  Lihat Keranjang <span class="count" id="cartCount">0</span>
+</button>
+
+<!-- Panel keranjang -->
+<div class="cart-panel" id="cartPanel">
+  <div class="overlay" id="cartOverlay"></div>
+  <div class="cart-box">
+    <h3>Keranjang Pesanan</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+    <a class="checkout" id="checkoutBtn" href="#">Pesan via WhatsApp</a>
+    <button class="clear" id="clearBtn">Kosongkan keranjang</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Ditambahkan ke keranjang</div>
+
+<script>
+  const WA_NUMBER = '6281234567890';
+
+  // ---------- Data menu ----------
+  const MENU = [
+    { cat: 'Kopi', title: 'Biji arabika single origin, digiling segar di tempat', items: [
+      { id: 'k1', name: 'Kopi Susu Gula Aren', price: 22000, desc: 'Espresso, susu segar, dan gula aren asli Banten.', badge: 'Best seller', img: 'img/kopi-susu.jpg' },
+      { id: 'k2', name: 'Americano', price: 18000, desc: 'Double shot espresso dengan air panas. Ringan dan bersih.', img: 'img/americano.jpg' },
+      { id: 'k3', name: 'Cappuccino', price: 24000, desc: 'Espresso, susu bertekstur, dan foam tebal lembut.', img: 'img/cappuccino.jpg' },
+      { id: 'k4', name: 'V60 Gayo Wine', price: 28000, desc: 'Manual brew, notes blackcurrant & anggur fermentasi.', badge: 'Signature', img: 'img/v60.jpg' },
+    ]},
+    { cat: 'Non-Kopi', title: 'Untuk yang mau lewat kafein, tetap nikmat', items: [
+      { id: 'n1', name: 'Matcha Latte', price: 26000, desc: 'Matcha premium Uji dengan susu segar, dingin atau panas.', img: 'img/matcha.jpg' },
+      { id: 'n2', name: 'Es Teh Lemon', price: 15000, desc: 'Teh hitam seduhan dingin, perasan lemon, gula secukupnya.', img: 'img/es-teh-lemon.jpg' },
+      { id: 'n3', name: 'Dark Chocolate', price: 24000, desc: 'Cokelat 70% yang pekat, dipadukan susu hangat.', img: 'img/dark-chocolate.jpg' },
+    ]},
+    { cat: 'Makanan', title: 'Porsi kenyang untuk teman ngobrol lama', items: [
+      { id: 'm1', name: 'Pizza Margherita', price: 55000, desc: 'Adonan tipis, saus tomat basil, mozzarella leleh.', img: 'img/pizza.jpg' },
+      { id: 'm2', name: 'Nasi Goreng Senja', price: 32000, desc: 'Nasi goreng rempah dengan telur mata sapi dan kerupuk.', badge: 'Pedas', badgeClass: 'pedas', img: 'img/nasi-goreng.jpg' },
+      { id: 'm3', name: 'Truffle Fries', price: 28000, desc: 'Kentang goreng renyah disiram minyak truffle & parmesan.', img: 'img/truffle-fries.jpg' },
+    ]},
+    { cat: 'Dessert', title: 'Manis untuk mengakhiri obrolan', items: [
+      { id: 'd1', name: 'Molten Brownie', price: 30000, desc: 'Brownie hangat lumer dengan es krim vanila.', badge: 'Best seller', img: 'img/brownie.jpg' },
+      { id: 'd2', name: 'Butter Croissant', price: 20000, desc: 'Panggang setiap pagi, lembut di dalam garing di luar.', img: 'img/croissant.jpg' },
+    ]},
+  ];
+
+  const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
+
+  // ---------- Render menu ----------
+  const main = document.querySelector('main');
+  main.innerHTML = MENU.map(sec => `
+    <section id="${sec.cat.toLowerCase()}">
+      <h2>${sec.cat}</h2>
+      <p class="sub">${sec.title}</p>
+      ${sec.items.map(it => `
+        <div class="item">
+          <img src="${it.img}" alt="${it.name}">
+          <div class="info">
+            <div class="name"><span>${it.name}</span><span class="price">${rupiah(it.price)}</span></div>
+            <p class="desc">${it.desc}</p>
+            ${it.badge ? `<span class="badge ${it.badgeClass || ''}">${it.badge}</span>` : ''}
+            <br><button class="add" data-id="${it.id}">+ Tambah</button>
+          </div>
+        </div>`).join('')}
+    </section>`).join('');
+
+  // ---------- Sorot kategori yang sedang dilihat ----------
+  const links = document.querySelectorAll('nav a');
+  const sections = [...document.querySelectorAll('section')];
+  const highlight = () => {
+    const pos = window.scrollY + 100;
+    let current = sections[0];
+    for (const s of sections) if (s.offsetTop <= pos) current = s;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+  };
+  window.addEventListener('scroll', highlight, { passive: true });
+  highlight();
+
+  // ---------- Keranjang ----------
+  const cart = {}; // id -> jumlah
+  const byId = {};
+  MENU.forEach(s => s.items.forEach(it => byId[it.id] = it));
+
+  const cartBtn = document.getElementById('cartBtn');
+  const cartCount = document.getElementById('cartCount');
+  const cartPanel = document.getElementById('cartPanel');
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const toast = document.getElementById('toast');
+
+  let toastTimer;
+  const showToast = () => {
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
+  };
+
+  const total = () => Object.entries(cart).reduce((sum, [id, q]) => sum + byId[id].price * q, 0);
+
+  const renderCart = () => {
+    const entries = Object.entries(cart).filter(([, q]) => q > 0);
+    const n = entries.reduce((s, [, q]) => s + q, 0);
+    cartCount.textContent = n;
+    cartBtn.classList.toggle('hidden', n === 0);
+    cartTotal.textContent = rupiah(total());
+
+    cartItems.innerHTML = entries.length ? entries.map(([id, q]) => `
+      <div class="cart-row">
+        <span class="cname">${byId[id].name}</span>
+        <span class="qty">
+          <button data-minus="${id}">−</button>
+          <span>${q}</span>
+          <button data-plus="${id}">+</button>
+        </span>
+        <span class="cprice">${rupiah(byId[id].price * q)}</span>
+      </div>`).join('')
+      : '<p class="cart-empty">Keranjang masih kosong.</p>';
+
+    if (entries.length) {
+      const pesan = entries.map(([id, q]) => `• ${byId[id].name} x${q}`).join('%0A');
+      checkoutBtn.href = `https://wa.me/${WA_NUMBER}?text=Halo Kopi Senja! Mau pesan:%0A${pesan}%0ATotal: ${rupiah(total())}`;
+      checkoutBtn.classList.remove('disabled');
+      checkoutBtn.removeAttribute('aria-disabled');
+    } else {
+      checkoutBtn.removeAttribute('href');
+      checkoutBtn.style.pointerEvents = 'none';
+      checkoutBtn.style.opacity = '.5';
+      return;
+    }
+    checkoutBtn.style.pointerEvents = '';
+    checkoutBtn.style.opacity = '';
+  };
+
+  // Tambah item
+  document.querySelectorAll('.add').forEach(btn =>
+    btn.addEventListener('click', () => {
+      cart[btn.dataset.id] = (cart[btn.dataset.id] || 0) + 1;
+      renderCart();
+      showToast();
+    }));
+
+  // Klik di dalam panel keranjang (+ / − / kosongkan)
+  cartItems.addEventListener('click', e => {
+    const plus = e.target.dataset.plus, minus = e.target.dataset.minus;
+    if (plus) { cart[plus]++; }
+    if (minus) { cart[minus] = Math.max(0, cart[minus] - 1); if (!cart[minus]) delete cart[minus]; }
+    if (plus || minus) renderCart();
+  });
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    Object.keys(cart).forEach(k => delete cart[k]);
+    renderCart();
+  });
+
+  // Buka / tutup panel
+  const openCart = v => cartPanel.classList.toggle('open', v);
+  cartBtn.addEventListener('click', () => openCart(true));
+  document.getElementById('cartOverlay').addEventListener('click', () => openCart(false));
+
+  renderCart();
+</script>
+
+</body>
+</html>
